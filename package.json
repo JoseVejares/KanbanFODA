@@ -1,0 +1,14 @@
+{
+  "name": "kanban-foda",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -k -n API,BFF,WEB -c blue,magenta,green \"npm run dev:api\" \"npm run dev:bff\" \"npm run dev:web\"",
+    "dev:api": "npm run start:dev -w @kanban-foda/api",
+    "dev:bff": "npm run start:dev -w @kanban-foda/bff",
+    "dev:web": "npm run dev -w @kanban-foda/web",
+    "build": "npm run build -w @kanban-foda/api && npm run build -w @kanban-foda/bff && npm run build -w @kanban-foda/web"
+  },
+  "devDependencies": { "concurrently": "^9.2.1" }
+}
